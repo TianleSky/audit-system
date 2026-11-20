@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+dist/
+.venv/
+_site/
+_wheels/
+.pytest_cache/
+.pytest_tmp_*/
+pytest-of-Administrator/
+*.egg-info/
+.env
+data/llm_configs.json
+data/audit.db
+data/cross_service/
+.qoder/
+_pytest_out.txt
+
+# runtime artifacts
+logs/
+data/logs/
+data/repos/
+data/decompiled/
+data/tmp_*.json
+data/audit-sessions/
+data/reports/
+data/endpoints/
+data/startup-*.log
+*.log
+
+# node (playwright ui_shot only; reinstall with npm install)
+node_modules/

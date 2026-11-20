@@ -1,0 +1,237 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "idor",
+      "name": "IDOR / 越权访问",
+      "description": "通过修改参数 id 访问其他用户的数据,未检查数据所有权或权限校验",
+      "category": "auth_access",
+      "check_hints": [
+        "检查 id 是否可猜测或遍历",
+        "检查权限校验逻辑",
+        "检查 owner 字段校验"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "vertical_privilege_escalation",
+      "name": "垂直越权 / 权限提升",
+      "description": "普通用户可访问管理员接口,未校验角色或权限层级",
+      "category": "auth_access",
+      "check_hints": [
+        "检查角色/权限升级路径",
+        "检查管理接口权限校验",
+        "检查 @PreAuthorize 注解"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "auth_bypass",
+      "name": "认证绕过",
+      "description": "认证逻辑存在缺陷,可绕过身份校验直接访问受保护资源或 URL pattern 配置错误",
+      "category": "auth_access",
+      "check_hints": [
+        "检查 SecurityConfig 白名单配置",
+        "检查认证拦截器逻辑",
+        "检查 Shiro 过滤链配置"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "csrf",
+      "name": "CSRF / 跨站请求伪造",
+      "description": "状态变更接口未校验请求来源与 CSRF Token,攻击者可诱导已登录用户发起伪造请求执行非自愿操作",
+      "category": "auth_access",
+      "check_hints": [
+        "检查状态变更接口是否有 CSRF Token 校验",
+        "检查 Spring Security csrf().disable() 配置",
+        "检查自定义 Referer/Origin 校验拦截器",
+        "检查 SameSite Cookie 属性"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "sqli",
+      "name": "SQL 注入",
+      "description": "用户输入未参数化直接拼接进 SQL 语句导致注入",
+      "category": "injection",
+      "check_hints": [
+        "检查 SQL 拼接",
+        "检查参数化查询",
+        "检查 ORDER BY/LIKE 使用 ${} 拼接"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "rce",
+      "name": "RCE 远程代码执行",
+      "description": "用户输入拼入系统命令,Runtime.exec / ProcessBuilder 未过滤",
+      "category": "injection",
+      "check_hints": [
+        "检查命令拼接注入",
+        "检查 Runtime.exec 调用",
+        "检查 ProcessBuilder 使用"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "ldap_injection",
+      "name": "LDAP 注入",
+      "description": "用户输入未过滤拼入 LDAP 查询过滤器导致注入",
+      "category": "injection",
+      "check_hints": [
+        "检查 LDAP filter 拼接",
+        "检查 LdapTemplate 使用方式",
+        "检查输入特殊字符过滤"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "ssti",
+      "name": "SSTI 服务端模板注入",
+      "description": "用户输入直接作为模板内容渲染,导致任意代码执行",
+      "category": "injection",
+      "check_hints": [
+        "检查模板渲染用户输入",
+        "检查 FreeMarker/Thymeleaf 模板注入",
+        "检查 SSTI 利用 payload"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "xxe",
+      "name": "XXE XML 外部实体注入",
+      "description": "XML 解析器未禁用外部实体处理,可利用 XXE 读取文件",
+      "category": "injection",
+      "check_hints": [
+        "检查 XML 解析器是否禁用外部实体",
+        "检查 DocumentBuilderFactory 配置",
+        "检查 FEATURE_SECURE_PROCESSING 设置"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "deserialization",
+      "name": "反序列化漏洞",
+      "description": "反序列化用户数据可导致 RCE,如 ObjectInputStream / Jackson/Fastjson 反序列化",
+      "category": "injection",
+      "check_hints": [
+        "检查 ObjectInputStream 使用",
+        "检查 Jackson/Fastjson 反序列化",
+        "检查 enableDefaultTyping 配置"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "xss",
+      "name": "XSS 跨站脚本",
+      "description": "用户输入未转义输出到前端,可注入恶意脚本(存储型/反射型)",
+      "category": "output_frontend",
+      "check_hints": [
+        "检查输出转义处理",
+        "检查富文本 XSS 过滤",
+        "检查 Thymeleaf utext 使用"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "open_redirect",
+      "name": "开放重定向 / URL 跳转",
+      "description": "重定向 URL 来自用户输入未校验,可钓鱼跳转",
+      "category": "output_frontend",
+      "check_hints": [
+        "检查 redirect 参数来源",
+        "检查重定向白名单校验",
+        "检查 response.sendRedirect"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "file_upload",
+      "name": "文件上传漏洞",
+      "description": "上传文件未限制类型/大小/路径,可上传恶意文件执行",
+      "category": "file",
+      "check_hints": [
+        "检查文件类型白名单",
+        "检查文件大小限制",
+        "检查上传路径隔离",
+        "检查 MultipartFile 处理"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "path_traversal",
+      "name": "路径穿越 / 目录遍历",
+      "description": "文件路径参数未过滤,可遍历访问任意系统文件",
+      "category": "file",
+      "check_hints": [
+        "检查文件路径参数过滤",
+        "检查 ../ 序列检测",
+        "检查 File 操作路径校验"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "ssrf",
+      "name": "SSRF 服务端请求伪造",
+      "description": "服务端发起请求时 URL 来自用户输入,可访问内网资源",
+      "category": "ssrf",
+      "check_hints": [
+        "检查 URL 参数是否可控制",
+        "检查内网地址访问限制",
+        "检查 HttpClient/RestTemplate 调用"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "info_leak",
+      "name": "信息泄露",
+      "description": "接口返回堆栈信息/内部路径/配置/敏感字段,错误信息过于详细泄露系统内部结构",
+      "category": "sensitive_data",
+      "check_hints": [
+        "检查异常处理是否输出堆栈/SQL",
+        "检查响应中敏感字段(密码/token/身份证)",
+        "检查调试接口/actuator 暴露"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "jwt_session",
+      "name": "JWT / 会话管理",
+      "description": "JWT 签名/校验/解析缺陷,会话固定/会话超时配置不当",
+      "category": "sensitive_data",
+      "check_hints": [
+        "检查 JWT 签名算法",
+        "检查令牌过期策略",
+        "检查会话固定防护",
+        "检查 Cookie 安全属性"
+      ],
+      "maturity": "stable"
+    },
+    {
+      "id": "business_logic",
+      "name": "业务逻辑漏洞",
+      "description": "业务流程设计缺陷,可绕过业务规则获取不当利益",
+      "category": "business_logic",
+      "check_hints": [
+        "检查业务流程完整性",
+        "检查价格/数量篡改",
+        "检查重放攻击",
+        "检查并发业务问题"
+      ],
+      "maturity": "experimental"
+    },
+    {
+      "id": "race_condition",
+      "name": "竞态条件",
+      "description": "并发操作未加锁导致数据不一致或重复操作",
+      "category": "business_logic",
+      "check_hints": [
+        "检查并发操作加锁",
+        "检查原子性操作",
+        "检查 check-then-act 模式",
+        "检查数据库事务隔离"
+      ],
+      "maturity": "experimental"
+    }
+  ]
+}
